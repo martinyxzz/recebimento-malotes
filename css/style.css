@@ -1,1 +1,580 @@
+/* malotes/css/style.css
+   Visual único para todas as páginas, no mesmo estilo da intranet Ceditop. */
 
+:root {
+    --azul-escuro: #102a43;
+    --azul: #1d4ed8;
+    --azul-claro: #eff6ff;
+    --azul-hover: #1e40af;
+    --verde: #0f766e;
+    --verde-fundo: #ecfdf5;
+    --vermelho: #b91c1c;
+    --vermelho-fundo: #fef2f2;
+    --ambar: #92400e;
+    --ambar-fundo: #fffbeb;
+    --fundo: #f4f7fb;
+    --branco: #ffffff;
+    --texto: #243447;
+    --texto-suave: #718096;
+    --borda: #e2e8f0;
+    --sombra: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --raio: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* Cabeçalho e menu (centralizados em todas as páginas) */
+
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--azul-escuro);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+}
+
+.cabecalho-conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.marca img {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff;
+    object-fit: contain;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    min-height: 39px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    color: #dbe7f3;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.menu a.link-ativo {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Estrutura da página */
+
+.principal {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 40px;
+    flex: 1;
+}
+
+/* Banner (mesmo degradê do .hero da intranet) */
+
+.destaque {
+    position: relative;
+    min-height: 150px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 24px;
+    padding: 32px;
+    border-radius: var(--raio);
+    background: linear-gradient(105deg, #102a43 0%, #1d4ed8 100%);
+    box-shadow: var(--sombra);
+    color: #fff;
+}
+
+.destaque h1 {
+    margin: 0 0 9px;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.destaque p {
+    margin: 0;
+    max-width: 650px;
+    color: #dbeafe;
+    font-size: 15px;
+}
+
+/* Cartões */
+
+.cartao {
+    margin-bottom: 24px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: #fff;
+    box-shadow: var(--sombra);
+}
+
+.cartao h2 {
+    margin: 0 0 4px;
+    color: var(--azul-escuro);
+    font-size: 18px;
+}
+
+/* Cartões de atalho da página inicial (mesmo efeito do .card-link) */
+
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.cartoes .cartao {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+    transition: 0.2s ease;
+}
+
+.cartoes .cartao:hover {
+    border-color: #93c5fd;
+    background: var(--azul-claro);
+    box-shadow: 0 7px 17px rgba(29, 78, 216, 0.1);
+    transform: translateY(-2px);
+}
+
+.cartoes .cartao h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.cartoes .cartao p {
+    margin: 0 0 20px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.cartoes .cartao .botao {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* Formulários */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.campo label {
+    color: var(--azul-escuro);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="search"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #f8fafc;
+    color: var(--texto);
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: 0.2s ease;
+}
+
+input[type="date"] {
+    min-height: 48px;
+    text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+    min-height: 1.5em;
+    text-align: left;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--azul);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}
+
+input[readonly] {
+    background: #eef2f7;
+    color: #33425f;
+    cursor: default;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #93c5fd;
+    border-radius: 10px;
+    background: var(--azul-claro);
+    font: inherit;
+    color: var(--texto-suave);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--azul);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--azul-hover);
+}
+
+.ajuda {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.ajuda-ok {
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.ajuda-erro {
+    color: var(--vermelho);
+    font-weight: 600;
+}
+
+.previa-foto {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    margin: 0 auto 18px;
+    object-fit: contain;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+/* Botões */
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--azul);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.botao:hover {
+    background: var(--azul-hover);
+}
+
+.botao:active {
+    transform: scale(0.98);
+}
+
+.botao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.botao-secundario {
+    background: #fff;
+    border-color: var(--borda);
+    color: var(--azul-escuro);
+}
+
+.botao-secundario:hover {
+    background: var(--azul-claro);
+    border-color: #93c5fd;
+}
+
+#botao-enviar {
+    width: 100%;
+}
+
+/* Mensagens e avisos */
+
+.mensagem {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.mensagem-sucesso {
+    background: var(--verde-fundo);
+    border-color: #a7f3d0;
+    color: var(--verde);
+}
+
+.mensagem-erro {
+    background: var(--vermelho-fundo);
+    border-color: #fecaca;
+    color: var(--vermelho);
+}
+
+.aviso {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    background: var(--ambar-fundo);
+    color: var(--ambar);
+}
+
+.vazio {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--texto-suave);
+    background: #fff;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--raio);
+}
+
+/* Consulta: filtros */
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.filtros .campo {
+    flex: 1 1 180px;
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.filtros .campo-busca {
+    flex: 2 1 260px;
+}
+
+.filtros-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.resumo {
+    margin: 0 0 14px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.resumo strong {
+    color: var(--azul-escuro);
+}
+
+/* Consulta: tabela */
+
+.tabela-rolagem {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.tabela {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+}
+
+.tabela th {
+    padding: 14px 16px;
+    background: #f8fafc;
+    color: var(--texto-suave);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabela td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--borda);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.tabela tbody tr:hover {
+    background: var(--azul-claro);
+}
+
+.link-foto {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.link-foto:hover {
+    background: #dbeafe;
+}
+
+/* Rodapé (mesmas cores do rodapé da intranet) */
+
+.rodape {
+    padding: 25px 20px;
+    text-align: center;
+    background: #0b1f33;
+    color: #b8c7d9;
+    font-size: 12px;
+}
+
+.rodape p {
+    margin: 0 0 4px;
+}
+
+.rodape__info {
+    margin-bottom: 10px;
+}
+
+.rodape strong {
+    color: #fff;
+}
+
+.rodape a {
+    color: #93c5fd;
+}
+
+.rodape a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Celular */
+
+@media (max-width: 640px) {
+    .cabecalho-conteudo {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .menu {
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .menu a {
+        min-height: 39px;
+        padding: 9px 8px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 380px) {
+    .menu a {
+        padding: 8px 5px;
+        font-size: 11px;
+    }
+}
