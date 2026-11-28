@@ -16,4 +16,4 @@ Aplicação web/PWA em PHP, HTML, CSS e JavaScript para registrar o recebimento 
 3. Configure o banco Access e as pastas `fotos` e `logs` com permissão de escrita para o processo PHP.
 4. Configure seu servidor para executar PHP e ajuste `manifest.json` se a aplicação não estiver na raiz do domínio.
 
-O banco Access, fotos, logs e configurações locais **não fazem parte deste repositório**. Este código-fonte não é uma demonstração hospedada: o backend depende de PHP, ODBC, Access e Firebird.
+TODOS DOCUMENTOS SÃO DO MEU AMBIENTE TESTE (POIS ESSA APLICAÇÃO JÁ É USADA EM UM AMBIENTE DE PRODUÇÃO)!
