@@ -23,7 +23,7 @@ Aplicação web responsiva e instalável como PWA para registrar o recebimento d
 
 ```text
 .
-├── config-malotes-teste.php  # Exemplo de configuração; não publicar credenciais reais
+├── config-malotes-teste.php  # Exemplo de configuração
 └── malotes/                  # Raiz da aplicação web
     ├── index.html
     ├── cadastro-malote.html
@@ -39,7 +39,7 @@ Aplicação web responsiva e instalável como PWA para registrar o recebimento d
     │   └── log.php
     ├── database/
     │   └── RecebimentoMalote.mdb
-    ├── fotos/                # Criar e conceder permissão de escrita ao PHP
+    ├── fotos/                
     ├── logs/                 # Criada automaticamente para os registros de log
     ├── manifest.json
     └── web.config
