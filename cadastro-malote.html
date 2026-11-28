@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Malotes — Registrar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b3d91">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Malotes">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a class="marca" href="index.html">Controle de Malotes</a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a class="link-ativo" href="cadastro-malote.html">Registrar Malote</a>
+        <a href="consulta-malotes.php">Consultar Malotes</a>
+      </nav>
+    </div>
+  </header>
+  <main class="principal">
+    <section class="destaque">
+      <h1>Registrar Malote</h1>
+      <p>Informe o identificador da ótica, confira o nome e capture a foto do malote.</p>
+    </section>
+    <section class="cartao cartao-formulario">
+      <form id="form-malote" novalidate>
+        <div class="campo">
+          <label for="id-otica">ID da ótica</label>
+          <input type="text" id="id-otica" name="id_otica" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="Ex.: 123" required>
+          <small id="status-otica" class="ajuda" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="nome-otica">Nome da ótica</label>
+          <input type="text" id="nome-otica" readonly tabindex="-1" placeholder="Preenchido automaticamente">
+        </div>
+        <div class="campo">
+          <label for="foto">Foto do malote</label>
+          <input type="file" id="foto" name="foto" accept="image/*" capture="environment" required>
+          <small class="ajuda">Em dispositivos móveis, pode abrir a câmera.</small>
+          <img id="previa-foto" class="previa-foto" alt="Prévia da foto do malote" hidden>
+        </div>
+        <button type="submit" id="botao-enviar" class="botao" disabled>Registrar Malote</button>
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+  </main>
+  <footer class="rodape">
+    <p>Projeto demonstrativo de registro e consulta de recebimentos.</p>
+    <p>Não inclua dados pessoais, credenciais ou informações empresariais.</p>
+  </footer>
+  <script src="js/reduzir-imagem.js"></script>
+  <script src="js/cadastro-malote.js"></script>
+</body>
+</html>
