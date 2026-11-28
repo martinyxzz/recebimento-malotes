@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Malotes - Início</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b3d91">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Malotes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a class="marca" href="index.html">Controle de Malotes</a>
+      <nav class="menu" aria-label="Menu principal">
+        <a class="link-ativo" href="index.html">Início</a>
+        <a href="cadastro-malote.html">Registrar Malote</a>
+        <a href="consulta-malotes.php">Consultar Malotes</a>
+      </nav>
+    </div>
+  </header>
+  <main class="principal">
+    <section class="destaque">
+      <h1>Controle de Malotes</h1>
+      <p>Registre a chegada de cada malote com uma foto e consulte o histórico por dia ou identificador.</p>
+    </section>
+    <section class="cartoes">
+      <article class="cartao">
+        <h2>Registrar Malote</h2>
+        <p>Informe o identificador, confira os dados retornados pelo serviço configurado e registre a foto do malote.</p>
+        <a class="botao" href="cadastro-malote.html">Novo Registro</a>
+      </article>
+      <article class="cartao">
+        <h2>Consultar Malotes</h2>
+        <p>Pesquise os registros por data ou identificador e consulte as informações disponíveis.</p>
+        <a class="botao botao-secundario" href="consulta-malotes.php">Abrir Consulta</a>
+      </article>
+    </section>
+  </main>
+  <footer class="rodape">
+    <p>Projeto demonstrativo de registro e consulta de recebimentos.</p>
+    <p>Dados empresariais, credenciais e arquivos locais não devem ser publicados.</p>
+  </footer>
+</body>
+</html>
