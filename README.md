@@ -77,8 +77,6 @@ Aplicação web responsiva e instalável como PWA para registrar o recebimento d
 5. Configure o IIS para executar PHP e garanta que o servidor possa acessar o banco Firebird e o arquivo Access. O Firebird é consultado para validar a ótica; os dados de cadastro são usados em modo somente leitura.
 6. Publique a aplicação em HTTPS e, se ela não estiver na raiz `/malotes/`, ajuste `start_url` e `scope` em `manifest.json`. A logo configurada no manifesto e nas páginas deve estar disponível em `/imagens/SUA_IMAGEM.png`.
 
-> **Segurança:** não publique credenciais, arquivos de configuração reais, bancos com dados de produção, fotos ou logs no GitHub. O arquivo `config-malotes-teste.php` contém valores de exemplo que devem ser revisados; armazene as credenciais reais fora da pasta pública e do repositório. Como os dados e as fotos podem ser confidenciais, restrinja o acesso à aplicação e às pastas de dados.
-
 ## Executar localmente
 
 Configure o IIS com suporte a PHP, ajuste o arquivo de configuração e as permissões das pastas e acesse a aplicação pelo servidor web. A busca da ótica, o registro e a consulta dependem do acesso ao Firebird e ao banco Access configurados.
