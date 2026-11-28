@@ -1,6 +1,0 @@
-# Ignore local databases, uploaded photos, logs, and credentials.
-/database/
-/fotos/
-/logs/
-/includes/config*.php
-!/includes/config.example.php
